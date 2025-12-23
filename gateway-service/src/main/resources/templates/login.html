@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <title>로그인 - 메가MGC커피</title>
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@900&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@100;300;400;500;600;700;900&display=swap">
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v6.0.0/css/all.css">
+    <link rel="stylesheet" href="https://img.79plus.co.kr/megahp/common/css/bootstrap.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+    <link rel="stylesheet" href="https://img.79plus.co.kr/megahp/common/css/simple-line-icons.min.css">
+    <link rel="stylesheet" href="https://img.79plus.co.kr/megahp/common/css/style.css?ver=202508271051">
+    <link rel="stylesheet" href="https://img.79plus.co.kr/megahp/common/css/animate.css">
+    <link rel="stylesheet" href="https://img.79plus.co.kr/megahp/common/css/aos.css?ver=202508271045">
+    
+    <!-- 로그인 페이지 스타일 -->
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            background: #fff;
+            min-height: 100vh;
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            padding-top: 80px;
+        }
+        .login_wrap {
+            width: 100%;
+            max-width: 500px;
+            padding: 40px 20px;
+        }
+        .login_header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+        .login_logo {
+            display: flex;
+            align-items: center;
+        }
+        .login_logo img {
+            height: 40px;
+            max-width: 100%;
+        }
+        .login_content {
+            background: #fff;
+        }
+        .login_options {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .login_type {
+            display: flex;
+            gap: 20px;
+        }
+        .login_type_item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .login_type_item input[type="radio"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            appearance: none;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            border: 2px solid #e0e0e0;
+            border-radius: 4px;
+            position: relative;
+            margin: 0;
+            background: #fff;
+        }
+        .login_type_item input[type="radio"]:checked {
+            background: #ffd700;
+            border-color: #ffd700;
+        }
+        .login_type_item input[type="radio"]:checked::after {
+            content: '✓';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #fff;
+            font-size: 14px;
+            font-weight: bold;
+            line-height: 1;
+        }
+        .login_type_item label {
+            font-size: 15px;
+            font-weight: 500;
+            color: #333;
+            cursor: pointer;
+        }
+        .login_form {
+            margin-bottom: 20px;
+        }
+        .login_form_item {
+            margin-bottom: 15px;
+            position: relative;
+        }
+        .login_form_input {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            color: #333;
+            box-sizing: border-box;
+        }
+        .login_form_input:focus {
+            outline: none;
+            border-color: #ffd700;
+        }
+        .login_form_input::placeholder {
+            color: #999;
+        }
+        .login_form_item_password {
+            position: relative;
+        }
+        .login_submit_btn {
+            width: 100%;
+            padding: 16px;
+            background: #ffd700;
+            border: none;
+            border-radius: 8px;
+            color: #333;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .login_submit_btn:hover {
+            background: #e6c200;
+        }
+        .login_links {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .login_links a {
+            font-size: 14px;
+            color: #666;
+            text-decoration: none;
+            position: relative;
+        }
+        .login_links a:not(:last-child)::after {
+            content: '|';
+            position: absolute;
+            right: -10px;
+            color: #ccc;
+        }
+        .login_links a:hover {
+            color: #ffd700;
+        }
+        @media (max-width: 768px) {
+            .login_wrap {
+                padding: 20px;
+            }
+            .login_header {
+                margin-bottom: 30px;
+            }
+            .login_options {
+                justify-content: flex-start;
+            }
+            .login_type {
+                width: 100%;
+                justify-content: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="login_wrap">
+        <!-- 헤더 -->
+        <div class="login_header">
+            <div class="login_logo">
+                <img src="https://img.79plus.co.kr/megahp/common/img/new_logo_b.png" alt="메가MGC커피 로고">
+            </div>
+        </div>
+
+        <!-- 로그인 콘텐츠 -->
+        <div class="login_content">
+            <!-- 로그인 옵션 -->
+            <div class="login_options">
+                <div class="login_type">
+                    <div class="login_type_item">
+                        <input type="radio" id="loginTypeNormal" name="loginType" value="normal" checked>
+                        <label for="loginTypeNormal">일반회원</label>
+                    </div>
+                    <div class="login_type_item">
+                        <input type="radio" id="loginTypeAdmin" name="loginType" value="admin">
+                        <label for="loginTypeAdmin">관리자</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 로그인 폼 -->
+            <form class="login_form" id="loginForm">
+                <div class="login_form_item">
+                    <input type="text" class="login_form_input" id="loginId" placeholder="아이디" required>
+                </div>
+                <div class="login_form_item login_form_item_password">
+                    <input type="password" class="login_form_input" id="loginPassword" placeholder="비밀번호" required>
+                </div>
+                <button type="submit" class="login_submit_btn">로그인</button>
+            </form>
+
+            <!-- 하단 링크 -->
+            <div class="login_links">
+                <a href="/find-id">아이디 찾기</a>
+                <a href="/find-password">비밀번호 찾기</a>
+                <a href="/signup">회원가입</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="https://code.jquery.com/jquery.min.js"></script>
+    <script>
+        $(document).ready(function() {
+            // API 베이스 URL
+            const API_BASE = 'http://localhost:8004';
+
+            // 로그인 폼 제출
+            $('#loginForm').on('submit', function(e) {
+                e.preventDefault();
+
+                var loginType = $('input[name="loginType"]:checked').val();
+                var userId = $('#loginId').val().trim();
+                var password = $('#loginPassword').val();
+
+                if (!userId) {
+                    alert('아이디를 입력해주세요.');
+                    $('#loginId').focus();
+                    return;
+                }
+
+                if (!password) {
+                    alert('비밀번호를 입력해주세요.');
+                    $('#loginPassword').focus();
+                    return;
+                }
+
+                var submitBtn = $('.login_submit_btn');
+                submitBtn.prop('disabled', true).text('로그인 중...');
+
+                $.ajax({
+                    url: API_BASE + '/api/auth/login',
+                    type: 'POST',
+                    contentType: 'application/json',
+                    data: JSON.stringify({
+                        userId: userId,
+                        password: password,
+                        userType: loginType
+                    }),
+                    success: function(res) {
+                        if (res.success) {
+                            // JWT 토큰 저장
+                            localStorage.setItem('accessToken', res.data.accessToken);
+                            localStorage.setItem('refreshToken', res.data.refreshToken);
+                            localStorage.setItem('userId', res.data.userId);
+                            localStorage.setItem('userName', res.data.name);
+                            localStorage.setItem('userRole', res.data.role);
+
+                            alert('로그인 성공!');
+
+                            // 관리자/일반회원에 따라 리다이렉트
+                            if (res.data.role === 'ADMIN') {
+                                window.location.href = '/admin';
+                            } else {
+                                window.location.href = '/';
+                            }
+                        } else {
+                            alert(res.message || '로그인에 실패했습니다.');
+                            submitBtn.prop('disabled', false).text('로그인');
+                        }
+                    },
+                    error: function(err) {
+                        console.error('로그인 실패:', err);
+                        var errMsg = '로그인에 실패했습니다.';
+                        if (err.responseJSON) {
+                            errMsg = err.responseJSON.message || errMsg;
+                        }
+                        alert(errMsg);
+                        submitBtn.prop('disabled', false).text('로그인');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
+

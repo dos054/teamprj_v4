@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <title>아이디 찾기 - 메가MGC커피</title>
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@900&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@100;300;400;500;600;700;900&display=swap">
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v6.0.0/css/all.css">
+    <link rel="stylesheet" href="https://img.79plus.co.kr/megahp/common/css/bootstrap.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+    <link rel="stylesheet" href="https://img.79plus.co.kr/megahp/common/css/simple-line-icons.min.css">
+    <link rel="stylesheet" href="https://img.79plus.co.kr/megahp/common/css/style.css?ver=202508271051">
+    <link rel="stylesheet" href="https://img.79plus.co.kr/megahp/common/css/animate.css">
+    <link rel="stylesheet" href="https://img.79plus.co.kr/megahp/common/css/aos.css?ver=202508271045">
+    
+    <!-- 아이디 찾기 페이지 스타일 -->
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            background: #fff;
+            min-height: 100vh;
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            padding-top: 80px;
+        }
+        .find_id_wrap {
+            width: 100%;
+            max-width: 500px;
+            padding: 40px 20px;
+        }
+        .find_id_header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+        .find_id_logo {
+            display: flex;
+            align-items: center;
+        }
+        .find_id_logo img {
+            height: 40px;
+            max-width: 100%;
+        }
+        .find_id_content {
+            background: #fff;
+        }
+        .find_id_form {
+            margin-bottom: 20px;
+        }
+        .find_id_form_item {
+            margin-bottom: 20px;
+            position: relative;
+        }
+        .find_id_form_label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+        }
+        .find_id_form_label .required {
+            color: #d32f2f;
+            margin-left: 4px;
+        }
+        .find_id_form_input {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            color: #333;
+            box-sizing: border-box;
+        }
+        .find_id_form_input:focus {
+            outline: none;
+            border-color: #ffd700;
+        }
+        .find_id_form_input::placeholder {
+            color: #999;
+        }
+        .find_id_form_error {
+            font-size: 12px;
+            color: #d32f2f;
+            margin-top: 5px;
+            display: none;
+        }
+        .find_id_form_error.show {
+            display: block;
+        }
+        .find_id_form_success {
+            font-size: 12px;
+            color: #155724;
+            margin-top: 5px;
+            display: none;
+        }
+        .find_id_form_success.show {
+            display: block;
+        }
+        .find_id_email_wrap {
+            display: flex;
+            gap: 10px;
+        }
+        .find_id_email_input {
+            flex: 1;
+        }
+        .find_id_email_btn {
+            padding: 14px 20px;
+            background: #ffd700;
+            border: none;
+            border-radius: 8px;
+            color: #333;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: background 0.2s;
+        }
+        .find_id_email_btn:hover {
+            background: #e6c200;
+        }
+        .find_id_email_btn:disabled {
+            background: #e0e0e0;
+            color: #999;
+            cursor: not-allowed;
+        }
+        .find_id_submit_btn {
+            width: 100%;
+            padding: 16px;
+            background: #ffd700;
+            border: none;
+            border-radius: 8px;
+            color: #333;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s;
+            margin-top: 10px;
+        }
+        .find_id_submit_btn:hover {
+            background: #e6c200;
+        }
+        .find_id_result {
+            display: none;
+            margin-top: 30px;
+            padding: 20px;
+            background: #f5f5f5;
+            border-radius: 8px;
+            text-align: center;
+        }
+        .find_id_result.show {
+            display: block;
+        }
+        .find_id_result_title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 15px;
+        }
+        .find_id_result_id {
+            font-size: 18px;
+            font-weight: 700;
+            color: #ffd700;
+            margin-bottom: 20px;
+            word-break: break-all;
+        }
+        .find_id_links {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .find_id_links a {
+            font-size: 14px;
+            color: #666;
+            text-decoration: none;
+            position: relative;
+        }
+        .find_id_links a:not(:last-child)::after {
+            content: '|';
+            position: absolute;
+            right: -10px;
+            color: #ccc;
+        }
+        .find_id_links a:hover {
+            color: #ffd700;
+        }
+        /* 아이디 찾기 모달 */
+        .find_id_modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            display: none;
+            z-index: 9999;
+            overflow: auto;
+        }
+        .find_id_modal.show {
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+        }
+        .find_id_modal_content {
+            background: #fff;
+            border-radius: 12px;
+            padding: 30px 25px 20px;
+            max-width: 360px;
+            width: calc(100% - 40px);
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+            position: relative;
+            margin: auto;
+            transform: translateY(-60px);
+        }
+        .find_id_modal_title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: #333;
+        }
+        .find_id_modal_text {
+            font-size: 14px;
+            color: #555;
+            margin-bottom: 24px;
+            line-height: 1.6;
+        }
+        .find_id_modal_text strong {
+            color: #ffd700;
+        }
+        .find_id_modal_close_btn {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: none;
+            background: #ffd700;
+            color: #333;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .find_id_modal_close_btn:hover {
+            background: #e6c200;
+        }
+        @media (max-width: 768px) {
+            .find_id_wrap {
+                padding: 20px;
+            }
+            .find_id_header {
+                margin-bottom: 30px;
+            }
+            .find_id_email_wrap {
+                flex-direction: column;
+            }
+            .find_id_email_btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="find_id_wrap">
+        <!-- 헤더 -->
+        <div class="find_id_header">
+            <div class="find_id_logo">
+                <img src="https://img.79plus.co.kr/megahp/common/img/new_logo_b.png" alt="메가MGC커피 로고">
+            </div>
+        </div>
+
+        <!-- 아이디 찾기 콘텐츠 -->
+        <div class="find_id_content">
+            <!-- 아이디 찾기 폼 -->
+            <div class="find_id_form" id="findIdForm">
+                <div class="find_id_form_item">
+                    <label class="find_id_form_label">
+                        이름
+                        <span class="required">*</span>
+                    </label>
+                    <input type="text" class="find_id_form_input" id="findIdName" placeholder="이름을 입력해주세요">
+                    <div class="find_id_form_error" id="nameError">이름을 입력해주세요.</div>
+                </div>
+
+                <div class="find_id_form_item">
+                    <label class="find_id_form_label">
+                        이메일
+                        <span class="required">*</span>
+                    </label>
+                    <div class="find_id_email_wrap">
+                        <div class="find_id_email_input">
+                            <input type="email" class="find_id_form_input" id="findIdEmail" placeholder="이메일을 입력해주세요">
+                        </div>
+                        <button type="button" class="find_id_email_btn" id="emailSendBtn">인증번호 발송</button>
+                    </div>
+                    <div class="find_id_form_error" id="emailError">이메일을 입력해주세요.</div>
+                </div>
+
+                <div class="find_id_form_item">
+                    <label class="find_id_form_label">
+                        인증번호
+                        <span class="required">*</span>
+                    </label>
+                    <div class="find_id_email_wrap">
+                        <div class="find_id_email_input">
+                            <input type="text" class="find_id_form_input" id="findIdEmailCode" placeholder="인증번호를 입력해주세요">
+                        </div>
+                        <button type="button" class="find_id_email_btn" id="emailVerifyBtn">인증번호 확인</button>
+                    </div>
+                    <div class="find_id_form_error" id="emailCodeError">인증번호를 입력해주세요.</div>
+                    <div class="find_id_form_success" id="emailCodeSuccess">이메일 인증이 완료되었습니다.</div>
+                </div>
+
+                <button type="button" class="find_id_submit_btn" id="findIdSubmitBtn">아이디 찾기</button>
+            </div>
+
+            <!-- 아이디 찾기 결과 -->
+            <div class="find_id_result" id="findIdResult">
+                <div class="find_id_result_title">회원님의 아이디는</div>
+                <div class="find_id_result_id" id="foundUserId">user1234</div>
+                <div class="find_id_links">
+                    <a href="/login">로그인</a>
+                    <a href="/signup">회원가입</a>
+                </div>
+            </div>
+
+            <!-- 하단 링크 -->
+            <div class="find_id_links">
+                <a href="/login">로그인</a>
+                <a href="/signup">회원가입</a>
+                <a href="/find-password">비밀번호 찾기</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- 아이디 찾기 모달 -->
+    <div class="find_id_modal" id="findIdModal">
+        <div class="find_id_modal_content">
+            <div class="find_id_modal_title">아이디 찾기</div>
+            <div class="find_id_modal_text">
+                회원님의 아이디는 <strong id="findIdModalId">user1234</strong> 입니다.
+            </div>
+            <button type="button" class="find_id_modal_close_btn">확인</button>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="https://code.jquery.com/jquery.min.js"></script>
+    <script>
+        $(document).ready(function() {
+            // API 베이스 URL
+            const API_BASE = 'http://localhost:8004';
+
+            var emailAuthVerified = false;
+
+            // 인증번호 발송 버튼 클릭
+            $('#emailSendBtn').on('click', function() {
+                var name = $('#findIdName').val().trim();
+                var email = $('#findIdEmail').val().trim();
+                var btn = $(this);
+
+                if (!name) {
+                    $('#nameError').text('이름을 입력해주세요.').addClass('show');
+                    return;
+                }
+                $('#nameError').removeClass('show');
+
+                if (!email) {
+                    $('#emailError').text('이메일을 입력해주세요.').addClass('show');
+                    return;
+                }
+
+                var emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailRegex.test(email)) {
+                    $('#emailError').text('올바른 이메일 형식을 입력해주세요.').addClass('show');
+                    return;
+                }
+                $('#emailError').removeClass('show');
+
+                btn.prop('disabled', true).text('발송 중...');
+
+                $.ajax({
+                    url: API_BASE + '/api/auth/email/send-code',
+                    type: 'POST',
+                    contentType: 'application/json',
+                    data: JSON.stringify({
+                        email: email,
+                        purpose: 'find_id'
+                    }),
+                    success: function(res) {
+                        if (res.success) {
+                            alert('인증번호가 발송되었습니다.');
+                            btn.text('재발송');
+                            setTimeout(function() {
+                                btn.prop('disabled', false);
+                            }, 30000);
+                        } else {
+                            alert(res.message || '인증번호 발송에 실패했습니다.');
+                            btn.prop('disabled', false).text('인증번호 발송');
+                        }
+                    },
+                    error: function(err) {
+                        console.error('인증번호 발송 실패:', err);
+                        var errMsg = '인증번호 발송에 실패했습니다.';
+                        if (err.responseJSON) {
+                            errMsg = err.responseJSON.message || errMsg;
+                        }
+                        alert(errMsg);
+                        btn.prop('disabled', false).text('인증번호 발송');
+                    }
+                });
+            });
+
+            // 인증번호 확인 버튼 클릭
+            $('#emailVerifyBtn').on('click', function() {
+                var email = $('#findIdEmail').val().trim();
+                var code = $('#findIdEmailCode').val().trim();
+                var btn = $(this);
+
+                if (!code) {
+                    $('#emailCodeError').text('인증번호를 입력해주세요.').addClass('show');
+                    $('#emailCodeSuccess').removeClass('show');
+                    return;
+                }
+
+                btn.prop('disabled', true).text('확인 중...');
+
+                $.ajax({
+                    url: API_BASE + '/api/auth/email/verify-code',
+                    type: 'POST',
+                    contentType: 'application/json',
+                    data: JSON.stringify({
+                        email: email,
+                        verificationCode: code
+                    }),
+                    success: function(res) {
+                        if (res.success) {
+                            emailAuthVerified = true;
+                            $('#emailCodeError').removeClass('show');
+                            $('#emailCodeSuccess').addClass('show');
+                            btn.text('인증완료');
+                            $('#findIdEmail').prop('readonly', true);
+                            $('#findIdEmailCode').prop('readonly', true);
+                        } else {
+                            emailAuthVerified = false;
+                            $('#emailCodeError').text(res.message || '인증번호가 일치하지 않습니다.').addClass('show');
+                            $('#emailCodeSuccess').removeClass('show');
+                            btn.prop('disabled', false).text('인증번호 확인');
+                        }
+                    },
+                    error: function(err) {
+                        console.error('인증번호 확인 실패:', err);
+                        emailAuthVerified = false;
+                        var errMsg = '인증번호 확인에 실패했습니다.';
+                        if (err.responseJSON) {
+                            errMsg = err.responseJSON.message || errMsg;
+                        }
+                        $('#emailCodeError').text(errMsg).addClass('show');
+                        $('#emailCodeSuccess').removeClass('show');
+                        btn.prop('disabled', false).text('인증번호 확인');
+                    }
+                });
+            });
+
+            // 아이디 찾기 버튼 클릭
+            $('#findIdSubmitBtn').on('click', function() {
+                var name = $('#findIdName').val().trim();
+                var email = $('#findIdEmail').val().trim();
+                var btn = $(this);
+
+                if (!name) {
+                    $('#nameError').text('이름을 입력해주세요.').addClass('show');
+                    return;
+                }
+                $('#nameError').removeClass('show');
+
+                if (!email) {
+                    $('#emailError').text('이메일을 입력해주세요.').addClass('show');
+                    return;
+                }
+                $('#emailError').removeClass('show');
+
+                if (!emailAuthVerified) {
+                    alert('이메일 인증을 완료해주세요.');
+                    return;
+                }
+
+                btn.prop('disabled', true).text('찾는 중...');
+
+                $.ajax({
+                    url: API_BASE + '/api/auth/find-userid',
+                    type: 'POST',
+                    contentType: 'application/json',
+                    data: JSON.stringify({
+                        name: name,
+                        email: email
+                    }),
+                    success: function(res) {
+                        if (res.success) {
+                            $('#findIdModalId').text(res.data.userId);
+                            $('#findIdModal').addClass('show');
+                        } else {
+                            alert(res.message || '아이디를 찾을 수 없습니다.');
+                        }
+                        btn.prop('disabled', false).text('아이디 찾기');
+                    },
+                    error: function(err) {
+                        console.error('아이디 찾기 실패:', err);
+                        var errMsg = '아이디를 찾을 수 없습니다.';
+                        if (err.responseJSON) {
+                            errMsg = err.responseJSON.message || errMsg;
+                        }
+                        alert(errMsg);
+                        btn.prop('disabled', false).text('아이디 찾기');
+                    }
+                });
+            });
+
+            // 모달 닫기 - 확인 버튼 클릭
+            $('.find_id_modal_close_btn').on('click', function() {
+                $('#findIdModal').removeClass('show');
+            });
+
+            // 모달 닫기 - 배경 클릭
+            $('#findIdModal').on('click', function(e) {
+                if ($(e.target).is('#findIdModal')) {
+                    $('#findIdModal').removeClass('show');
+                }
+            });
+
+            // 모달 내용 클릭 시 닫히지 않도록
+            $('.find_id_modal_content').on('click', function(e) {
+                e.stopPropagation();
+            });
+        });
+    </script>
+</body>
+</html>
+

@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(find:*)",
+      "Bash(./gradlew clean:*)",
+      "Bash(./gradlew:*)",
+      "Bash(mvn compile:*)",
+      "Bash(./mvnw compile:*)",
+      "Bash(cmd /c \"gradlew.bat :member-service:compileJava 2>&1\")",
+      "Bash(./gradlew.bat:*)",
+      "Bash(mvnw.cmd compile:*)"
+    ]
+  }
+}

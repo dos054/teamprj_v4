@@ -1,0 +1,1427 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <title>메가MGC커피</title>
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@900&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@100;300;400;500;600;700;900&display=swap">
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v6.0.0/css/all.css">
+    <link rel="stylesheet" href="https://img.79plus.co.kr/megahp/common/css/bootstrap.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+    <link rel="stylesheet" href="https://img.79plus.co.kr/megahp/common/css/simple-line-icons.min.css">
+    <link rel="stylesheet" href="https://img.79plus.co.kr/megahp/common/css/style.css?ver=202508271051">
+    <link rel="stylesheet" href="https://img.79plus.co.kr/megahp/common/css/animate.css">
+    <link rel="stylesheet" href="https://img.79plus.co.kr/megahp/common/css/aos.css?ver=202508271045">
+    <link rel="stylesheet" href="https://img.79plus.co.kr/megahp/common/css/swiper.min.css?ver=202508271045">
+    
+    <!-- 로그인/장바구니 영역 스타일 -->
+    <style>
+        .head_wrap .head {
+            position: relative;
+        }
+        .head_user_wrap {
+            position: absolute;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 1000;
+        }
+        .head_user_menu {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        .head_user_item {
+            position: relative;
+        }
+        .head_user_link {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            color: #333;
+            cursor: pointer;
+            position: relative;
+            padding: 5px 10px;
+        }
+        .head_user_link:hover {
+            color: #000;
+        }
+        .head_user_link i {
+            font-size: 20px;
+            margin-bottom: 5px;
+        }
+        .head_user_text {
+            font-size: 12px;
+            font-weight: 400;
+        }
+        .head_user_badge {
+            position: absolute;
+            top: 0;
+            right: 5px;
+            background: #333;
+            color: #fff;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            font-weight: 600;
+        }
+        .head_login_wrap {
+            position: relative;
+        }
+        .head_login_dropdown {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            margin-top: 10px;
+            background: #fff;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            min-width: 150px;
+            display: none;
+            z-index: 1001;
+        }
+        .head_login_wrap.active .head_login_dropdown {
+            display: block;
+        }
+        .head_login_dropdown::before {
+            content: '';
+            position: absolute;
+            top: -8px;
+            right: 20px;
+            width: 0;
+            height: 0;
+            border-left: 8px solid transparent;
+            border-right: 8px solid transparent;
+            border-bottom: 8px solid #fff;
+        }
+        .head_login_dropdown ul {
+            list-style: none;
+            margin: 0;
+            padding: 8px 0;
+        }
+        .head_login_dropdown li {
+            margin: 0;
+        }
+        .head_login_dropdown li a {
+            display: block;
+            padding: 10px 20px;
+            color: #333;
+            text-decoration: none;
+            font-size: 14px;
+            transition: background-color 0.2s;
+        }
+        .head_login_dropdown li a:hover {
+            background-color: #f5f5f5;
+            color: #d32f2f;
+        }
+        .head_login_dropdown li:first-child a,
+        .head_login_dropdown li:nth-child(2) a {
+            color: #d32f2f;
+        }
+        .head_user_name {
+            font-weight: 500;
+        }
+        @media (max-width: 768px) {
+            .head_user_wrap {
+                display: none;
+            }
+        }
+        
+        /* 모바일 메뉴 오버레이 */
+        .mobile_menu_overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #2a2a2a;
+            z-index: 9999;
+            display: none;
+            overflow-y: auto;
+        }
+        .mobile_menu_overlay.active {
+            display: block;
+        }
+        .mobile_menu_overlay_inner {
+            position: relative;
+            width: 100%;
+            min-height: 100%;
+            padding: 60px 20px 40px;
+            box-sizing: border-box;
+        }
+        .mobile_menu_overlay_inner::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 4px;
+            height: 100%;
+            background: #ffd700;
+            z-index: 10000;
+        }
+        .mobile_menu_header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 60px;
+            padding: 0 20px;
+        }
+        .mobile_menu_logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #fff;
+            font-size: 24px;
+            font-weight: 900;
+            letter-spacing: 2px;
+        }
+        .mobile_menu_logo_icon {
+            color: #ffd700;
+            font-size: 28px;
+        }
+        .mobile_menu_close {
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 28px;
+            cursor: pointer;
+            padding: 5px;
+            line-height: 1;
+        }
+        .mobile_menu_close:hover {
+            color: #ffd700;
+        }
+        .mobile_menu_content {
+            display: flex;
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .mobile_menu_left {
+            flex: 0 0 200px;
+        }
+        .mobile_menu_right {
+            flex: 1;
+        }
+        .mobile_menu_item {
+            margin-bottom: 30px;
+        }
+        .mobile_menu_main {
+            color: #fff;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            padding: 10px 0;
+        }
+        .mobile_menu_main:hover {
+            color: #ffd700;
+        }
+        .mobile_menu_sub {
+            margin-bottom: 30px;
+        }
+        .mobile_menu_sub a {
+            display: block;
+            color: #fff;
+            font-size: 16px;
+            font-weight: 400;
+            padding: 8px 0 8px 20px;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        .mobile_menu_sub a:hover {
+            color: #ffd700;
+        }
+        @media (max-width: 768px) {
+            .mobile_menu_content {
+                flex-direction: column;
+                gap: 20px;
+            }
+            .mobile_menu_left {
+                flex: none;
+            }
+            .mobile_menu_right {
+                flex: none;
+            }
+        }
+        
+        /* 메뉴 섹션 카드 - 원본 사이트 느낌으로 복원 */
+        .section_menu .cont_gallery_list_box {
+            padding: 0 !important;
+            overflow: visible !important;
+        }
+        /* 흰색 카드(이미지 영역) */
+        .section_menu .cont_gallery_list_img {
+            min-height: 420px !important;
+            padding: 60px 40px 40px 40px !important;
+            display: flex !important;
+            align-items: flex-end !important;
+            justify-content: center !important;
+        }
+        .section_menu .cont_gallery_list_img img {
+            max-height: 460px !important;
+            max-width: 100% !important;
+            width: auto !important;
+            height: auto !important;
+            object-fit: contain !important;
+        }
+        /* 아래 회색 설명 영역 */
+        .section_menu .cont_gallery_list_box .cont_text_box {
+            padding: 20px 30px 25px 30px !important;
+        }
+    </style>
+    
+    <!-- JavaScript -->
+    <script src="https://code.jquery.com/jquery.min.js"></script>
+    <script src="https://img.79plus.co.kr/megahp/common/js/bootstrap.js"></script>
+    <script src="https://img.79plus.co.kr/megahp/common/js/jquery.flexslider.js"></script>
+    <script src="https://img.79plus.co.kr/megahp/common/js/common.js?ver=202307100846"></script>
+    <script src="https://img.79plus.co.kr/megahp/common/js/jquery.fullPage.js"></script>
+    <script src="https://img.79plus.co.kr/megahp/common/js/swiper.min.js"></script>
+    <script src="https://img.79plus.co.kr/megahp/common/js/aos.js"></script>
+</head>
+<body data-aos-easing="ease" data-aos-duration="1200" data-aos-delay="0" class="main_body">
+    
+    <!-- 헤더 -->
+    <div class="head_wrap">
+        <div class="head">
+            <div class="head_logo">
+                <a href="/">
+                    <img src="https://img.79plus.co.kr/megahp/common/img/new_logo_b.png" alt="메가MGC커피 로고" class="head_logo_img">
+                </a>
+            </div>
+            <div class="head_menu_wrap">
+                <div class="head_menu">
+                    <ul>
+                        <li>
+                            <a href="/about/brand/" class="pc">메가 스토리</a>
+                            <a class="m head_menu_down">메가 스토리</a>
+                            <div class="head_menu_down_menu cont_list cont_list1 cont_list_small cont_list_small1">
+                                <ul>
+                                    <li><a href="/about/brand/">브랜드</a></li>
+                                    <li><a href="/about/bi/">BI</a></li>
+                                </ul>
+                            </div>
+                        </li>
+                        <li>
+                            <a href="/menu/?menu_category1=1&menu_category2=1" class="pc">메뉴소개</a>
+                            <a class="m head_menu_down">메뉴소개</a>
+                            <div class="head_menu_down_menu cont_list cont_list1 cont_list_small cont_list_small1">
+                                <ul>
+                                    <li><a href="/menu/?menu_category1=1&menu_category2=1">음료</a></li>
+                                </ul>
+                            </div>
+                        </li>
+                        <li>
+                            <a href="/about/map/" class="pc">매장</a>
+                            <a class="m head_menu_down">매장</a>
+                            <div class="head_menu_down_menu cont_list cont_list1 cont_list_small cont_list_small1">
+                                <ul>
+                                    <li><a href="/about/map/">오시는 길</a></li>
+                                </ul>
+                            </div>
+                        </li>
+                        <li>
+                            <a href="/bbs/?bbs_category=1" class="pc">소식</a>
+                            <a class="m head_menu_down">소식</a>
+                            <div class="head_menu_down_menu cont_list cont_list1 cont_list_small cont_list_small1">
+                                <ul>
+                                    <li><a href="/bbs/notice">공지사항</a></li>
+                                    <li><a href="/bbs/faq">FAQ</a></li>
+                                </ul>
+                            </div>
+                        </li>
+                        <li>
+                            <a href="/bbs/event" class="pc">이벤트</a>
+                            <a class="m head_menu_down">이벤트</a>
+                            <div class="head_menu_down_menu cont_list cont_list1 cont_list_small cont_list_small1">
+                                <ul>
+                                    <li><a href="/bbs/event">이벤트</a></li>
+                                </ul>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <!-- 로그인/장바구니 영역 -->
+            <div class="head_user_wrap">
+                <div class="head_user_menu">
+                    <!-- 장바구니 아이콘 -->
+                    <div class="head_user_item head_cart">
+                        <a href="#" class="head_user_link">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span class="head_user_badge">0</span>
+                        </a>
+                    </div>
+                    <!-- 로그인/사용자 영역 -->
+                    <div class="head_user_item head_login_wrap">
+                        <!-- 비로그인 상태 -->
+                        <div class="head_login_state head_login_state_guest" id="guestState">
+                            <a href="/login" class="head_user_link">
+                                <i class="far fa-user"></i>
+                                <span class="head_user_text">로그인</span>
+                            </a>
+                        </div>
+                        <!-- 로그인 상태 -->
+                        <div class="head_login_state head_login_state_member" id="memberState" style="display: none;">
+                            <a href="#" class="head_user_link head_login_trigger">
+                                <i class="far fa-user"></i>
+                                <span class="head_user_text head_user_name" id="userName">사용자님</span>
+                            </a>
+                            <div class="head_login_dropdown">
+                                <ul>
+                                    <li><a href="/mypage">마이페이지</a></li>
+                                    <li><a href="/orders">주문내역</a></li>
+                                    <li><a href="#" id="logoutBtn">로그아웃</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="mobile_menu_icon_wrap m t">
+                <div class="mobile_menu_icon">
+                    <div class="mobile_menu_icon_bar bar_black"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 모바일 메뉴 오버레이 -->
+    <div class="mobile_menu_overlay">
+        <div class="mobile_menu_overlay_inner">
+            <div class="mobile_menu_header">
+                <div class="mobile_menu_logo">
+                    <span class="mobile_menu_logo_text">MEGA</span>
+                    <span class="mobile_menu_logo_icon">☕</span>
+                    <span class="mobile_menu_logo_text">COFFEE</span>
+                </div>
+                <button class="mobile_menu_close">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="mobile_menu_content">
+                <div class="mobile_menu_left">
+                    <div class="mobile_menu_item">
+                        <div class="mobile_menu_main">메가 스토리</div>
+                    </div>
+                    <div class="mobile_menu_item">
+                        <div class="mobile_menu_main">메뉴소개</div>
+                    </div>
+                    <div class="mobile_menu_item">
+                        <div class="mobile_menu_main">매장</div>
+                    </div>
+                    <div class="mobile_menu_item">
+                        <div class="mobile_menu_main">소식</div>
+                    </div>
+                    <div class="mobile_menu_item">
+                        <div class="mobile_menu_main">이벤트</div>
+                    </div>
+                </div>
+                <div class="mobile_menu_right">
+                    <div class="mobile_menu_sub">
+                        <a href="/about/brand/">브랜드</a>
+                        <a href="/about/bi/">BI</a>
+                        <a href="/about/map/">오시는 길</a>
+                    </div>
+                    <div class="mobile_menu_sub">
+                        <a href="/menu/?menu_category1=1&menu_category2=1">음료</a>
+                    </div>
+                    <div class="mobile_menu_sub">
+                        <a href="/about/map/">오시는 길</a>
+                    </div>
+                    <div class="mobile_menu_sub">
+                        <a href="/bbs/notice">공지사항</a>
+                        <a href="/bbs/faq">FAQ</a>
+                    </div>
+                    <div class="mobile_menu_sub">
+                        <a href="/bbs/event">이벤트</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 메인 콘텐츠 -->
+    <div class="cont_wrap main_wrap">
+        <div class="cont main">
+            
+            <!-- Section 01 - MAIN -->
+            <div id="section01" class="cont_box section section_main" data-anchor="main">
+                <div class="section_inner">
+                    <div class="swiper_wrap">
+                        <div class="swiper">
+                            <div class="swiper-container section_main_swiper section_main_swiper1">
+                                <ul class="swiper-wrapper">
+                                    <li class="swiper-slide swiper-slide-active">
+                                        <div class="swiper-slide_img swiper-slide_img_pc" style="background:url('https://img.79plus.co.kr/megahp/manager/upload/main/20251210222104_1765372864397_BMCgfWHqFP.jpg?ver=202207071306'); width:100%; height:100vh; background-size:cover; background-position:center center;"></div>
+                                        <div class="swiper-slide_img swiper-slide_img_m" style="background:url('https://img.79plus.co.kr/megahp/manager/upload/main/20251210222104_1765372864397_BMCgfWHqFP.jpg?ver=202207071306'); width:100%; height:100vh; background-size:cover; background-position:center center;"></div>
+                                        <div class="section_middle">
+                                            <div class="cont_boxs">
+                                                <div class="cont_title_wrap section_main_fade animation_fade_up animation01">
+                                                    <div class="cont_title"><b></b></div>
+                                                </div>
+                                                <div class="cont_text_box section_main_fade animation_fade_up animation02">
+                                                    <div class="cont_text cont_text_title"></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </li>
+                                    <li class="swiper-slide">
+                                        <div class="swiper-slide_img swiper-slide_img_pc" style="background:url('https://img.79plus.co.kr/megahp/manager/upload/main/20251203192750_1764757670996_LrPhMy03_8.jpg?ver=202207071306'); width:100%; height:100vh; background-size:cover; background-position:center center;"></div>
+                                        <div class="swiper-slide_img swiper-slide_img_m" style="background:url('https://img.79plus.co.kr/megahp/manager/upload/main/20251203192750_1764757670996_LrPhMy03_8.jpg?ver=202207071306'); width:100%; height:100vh; background-size:cover; background-position:center center;"></div>
+                                        <div class="section_middle">
+                                            <div class="cont_boxs">
+                                                <div class="cont_title_wrap section_main_fade animation_fade_up animation01">
+                                                    <div class="cont_title"><b></b></div>
+                                                </div>
+                                                <div class="cont_text_box section_main_fade animation_fade_up animation02">
+                                                    <div class="cont_text cont_text_title"></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </li>
+                                    <li class="swiper-slide">
+                                        <div class="swiper-slide_img swiper-slide_img_pc" style="background:url('https://img.79plus.co.kr/megahp/manager/upload/main/20251105224149_1762350109012_hXPC0XaBXG.jpg?ver=202207071306'); width:100%; height:100vh; background-size:cover; background-position:center center;"></div>
+                                        <div class="swiper-slide_img swiper-slide_img_m" style="background:url('https://img.79plus.co.kr/megahp/manager/upload/main/20251105224149_1762350109012_hXPC0XaBXG.jpg?ver=202207071306'); width:100%; height:100vh; background-size:cover; background-position:center center;"></div>
+                                        <div class="section_middle">
+                                            <div class="cont_boxs">
+                                                <div class="cont_title_wrap section_main_fade animation_fade_up animation01">
+                                                    <div class="cont_title"><b></b></div>
+                                                </div>
+                                                <div class="cont_text_box section_main_fade animation_fade_up animation02">
+                                                    <div class="cont_text cont_text_title"></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </li>
+                                    <li class="swiper-slide">
+                                        <div class="swiper-slide_img swiper-slide_img_pc" style="background:url('https://img.79plus.co.kr/megahp/manager/upload/main/20251023110728_1761185248895_41p1zdqV0x.jpg?ver=202207071306'); width:100%; height:100vh; background-size:cover; background-position:center center;"></div>
+                                        <div class="swiper-slide_img swiper-slide_img_m" style="background:url('https://img.79plus.co.kr/megahp/manager/upload/main/20251023110728_1761185248895_41p1zdqV0x.jpg?ver=202207071306'); width:100%; height:100vh; background-size:cover; background-position:center center;"></div>
+                                        <div class="section_middle">
+                                            <div class="cont_boxs">
+                                                <div class="cont_title_wrap section_main_fade animation_fade_up animation01">
+                                                    <div class="cont_title"><b></b></div>
+                                                </div>
+                                                <div class="cont_text_box section_main_fade animation_fade_up animation02">
+                                                    <div class="cont_text cont_text_title"></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </li>
+                                    <li class="swiper-slide">
+                                        <div class="swiper-slide_img swiper-slide_img_pc" style="background:url('https://img.79plus.co.kr/megahp/manager/upload/main/20250516164107_1747381267051_ImhzD_CLQI.jpg?ver=202207071306'); width:100%; height:100vh; background-size:cover; background-position:center center;"></div>
+                                        <div class="swiper-slide_img swiper-slide_img_m" style="background:url('https://img.79plus.co.kr/megahp/manager/upload/main/20250516164107_1747381267051_ImhzD_CLQI.jpg?ver=202207071306'); width:100%; height:100vh; background-size:cover; background-position:center center;"></div>
+                                        <div class="section_middle">
+                                            <div class="cont_boxs">
+                                                <div class="cont_title_wrap section_main_fade animation_fade_up animation01">
+                                                    <div class="cont_title"><b></b></div>
+                                                </div>
+                                                <div class="cont_text_box section_main_fade animation_fade_up animation02">
+                                                    <div class="cont_text cont_text_title"></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </li>
+                                    <li class="swiper-slide">
+                                        <div class="swiper-slide_img swiper-slide_img_pc" style="background:url('https://img.79plus.co.kr/megahp/manager/upload/main/20250424000230_1745420550423_8nOaXZV6Ww.jpg?ver=202207071306'); width:100%; height:100vh; background-size:cover; background-position:center center;"></div>
+                                        <div class="swiper-slide_img swiper-slide_img_m" style="background:url('https://img.79plus.co.kr/megahp/manager/upload/main/20250424000230_1745420550423_8nOaXZV6Ww.jpg?ver=202207071306'); width:100%; height:100vh; background-size:cover; background-position:center center;"></div>
+                                        <div class="section_middle">
+                                            <div class="cont_boxs">
+                                                <div class="cont_title_wrap section_main_fade animation_fade_up animation01">
+                                                    <div class="cont_title"><b></b></div>
+                                                </div>
+                                                <div class="cont_text_box section_main_fade animation_fade_up animation02">
+                                                    <div class="cont_text cont_text_title"></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </li>
+                                    <li class="swiper-slide">
+                                        <div class="swiper-slide_img swiper-slide_img_pc" style="background:url('https://img.79plus.co.kr/megahp/manager/upload/main/20250319235554_1742396154719_ZFON8RAMW6.jpg?ver=202207071306'); width:100%; height:100vh; background-size:cover; background-position:center center;"></div>
+                                        <div class="swiper-slide_img swiper-slide_img_m" style="background:url('https://img.79plus.co.kr/megahp/manager/upload/main/20250319235554_1742396154719_ZFON8RAMW6.jpg?ver=202207071306'); width:100%; height:100vh; background-size:cover; background-position:center center;"></div>
+                                        <div class="section_middle">
+                                            <div class="cont_boxs">
+                                                <div class="cont_title_wrap section_main_fade animation_fade_up animation01">
+                                                    <div class="cont_title"><b></b></div>
+                                                </div>
+                                                <div class="cont_text_box section_main_fade animation_fade_up animation02">
+                                                    <div class="cont_text cont_text_title"></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </li>
+                                    <li class="swiper-slide">
+                                        <div class="swiper-slide_img swiper-slide_img_pc" style="background:url('https://img.79plus.co.kr/megahp/manager/upload/main/20240926210426_1727352266910_QC_A3rqBQj.jpg?ver=202207071306'); width:100%; height:100vh; background-size:cover; background-position:center center;"></div>
+                                        <div class="swiper-slide_img swiper-slide_img_m" style="background:url('https://img.79plus.co.kr/megahp/manager/upload/main/20240926210426_1727352266910_QC_A3rqBQj.jpg?ver=202207071306'); width:100%; height:100vh; background-size:cover; background-position:center center;"></div>
+                                        <div class="section_middle">
+                                            <div class="cont_boxs">
+                                                <div class="cont_title_wrap section_main_fade animation_fade_up animation01">
+                                                    <div class="cont_title"><b></b></div>
+                                                </div>
+                                                <div class="cont_text_box section_main_fade animation_fade_up animation02">
+                                                    <div class="cont_text cont_text_title"></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </li>
+                                </ul>
+                                <div class="swiper-button_wrap">
+                                    <div class="swiper-button_box">
+                                        <div class="swiper-button-next"></div>
+                                        <div class="swiper-button-prev"></div>
+                                    </div>
+                                </div>
+                                <div class="swiper-pagination"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="scroll_down_icon_wrap">
+                        <div class="scroll_down_icon">
+                            <span class="scroll_down_icon_mouse">
+                                <span class="scroll_down_icon_mouse_move"></span>
+                            </span>
+                            <div class="scroll_down_text">스크롤을 내리세요!</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 02 - 메가 스토리 -->
+            <div id="section02" class="cont_box section section_story" data-anchor="story">
+                <div class="section_inner">
+                    <div class="table0">
+                        <div class="cell50"></div>
+                        <div class="cell50">
+                            <img src="https://img.79plus.co.kr/megahp/common/img/main_mega_250827.jpg?ver=202508221660" alt="브랜드 소개">
+                        </div>
+                    </div>
+                    <div class="section_middle">
+                        <div class="cont_boxs">
+                            <div class="cont_list cont_list_content">
+                                <ul>
+                                    <li>
+                                        <div class="cont_title_wrap">
+                                            <div class="cont_title_info">메가MGC커피 이야기</div>
+                                            <div class="cont_title robo section_main_fade animation_fade_up animation03">
+                                                <h2>MEGA SIZE<br><span class="cont_title_bg">&amp; 2 SHOT</span></h2>
+                                            </div>
+                                        </div>
+                                        <div class="cont_text_box">
+                                            <div class="cont_text cont_text_title section_main_fade animation_fade_up animation04">
+                                                <b>100% 프리미엄 아라비카 원두를 로스팅하여,<br class="pc">
+                                                깊고 부드러운 커피와 빅 사이즈로 구성된<br class="pc">
+                                                다양한 음료를 합리적인 가격으로 제공합니다.</b>
+                                            </div>
+                                            <div class="cont_text section_main_fade animation_fade_up animation05">
+                                                좋은 품질의 재료를, 합리적인 가격으로 제공하여<br class="pc">
+                                                좋은 품질의 음료를 저렴한 가격으로 만나보실 수 있습니다.
+                                            </div>
+                                            <div class="cont_text section_main_fade animation_fade_up animation06">
+                                                <div class="cont_list">
+                                                    <ul>
+                                                        <li>
+                                                            <a href="/about/brand/">
+                                                                <div class="input_btn_wrap input_wrap3">
+                                                                    <input type="button" value="브랜드소개" class="btn btn1 btn_ani">
+                                                                </div>
+                                                            </a>
+                                                        </li>
+                                                        <li>
+                                                            <a href="/about/bi/">
+                                                                <div class="input_btn_wrap input_wrap3">
+                                                                    <input type="button" value="BI" class="btn btn1 btn_ani">
+                                                                </div>
+                                                            </a>
+                                                        </li>
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 03 - 메뉴소개 -->
+            <div id="section03" class="cont_box section section_menu" data-anchor="menu">
+                <div class="section_inner">
+                    <div class="section_middle">
+                        <div class="cont_boxs">
+                            <div class="cont_list cont_list_content swiper_overflow_left">
+                                <ul style="display:flex; width:100%; flex-wrap:wrap; align-items:center;">
+                                    <li style="display:inline-block; vertical-align:middle; margin-right:50px; margin-top:0; width:calc(50% - 25px);">
+                                        <div class="cont_title_wrap">
+                                            <div class="cont_title_info">메가MGC커피 겨울시즌 신메뉴</div>
+                                            <div class="cont_title robo section_main_fade animation_fade_up animation03">
+                                                <h3><span class="cont_title_bg cont_title_bg_active">JUST DIP, JUST DRINK</span></h3>
+                                            </div>
+                                        </div>
+                                        <div class="cont_text_box">
+                                            <div class="cont_text cont_text_title section_main_fade animation_fade_up animation04">
+                                                <b>한 번 먹으면 멈출 수 없어!</b>
+                                            </div>
+                                            <div class="cont_text section_main_fade animation_fade_up animation05">
+                                                2025년을 제대로 흔들 두 번째 겨울 신메뉴 출시!<br>
+                                                더 커진 즐거움, 더 풍성한 혜택까지🎁<br>
+                                                메가MGC커피와 함께 연말 분위기 풀충전!
+                                            </div>
+                                            <div class="cont_text section_main_fade animation_fade_up animation06">
+                                                <a href="/menu/?menu_category1=1&menu_category2=1">
+                                                    <div class="input_btn_wrap input_wrap3 input_width">
+                                                        <input type="button" value="메뉴 더보기" class="btn btn1 btn_ani">
+                                                    </div>
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </li>
+                                    <li style="display:inline-block; vertical-align:middle; margin-right:0; margin-top:0; width:calc(50% - 25px); overflow:visible;">
+                                        <div class="swiper_wrap" style="height:100%; width:100%; max-width:100%; margin:0;">
+                                            <div class="swiper" style="height:100%; width:100%; max-width:420px;">
+                                                <div class="swiper_overflow_container" style="overflow:visible; position:relative;">
+                                                    <div class="swiper-container section_menu_swiper cont_gallery_list" style="width:100%; height:100%; overflow:visible !important;">
+                                                        <ul class="swiper-wrapper">
+                                                            <li class="swiper-slide" style="opacity:1; overflow:visible; width:100% !important;">
+                                                                <div class="cont_gallery_list_box" style="height:100%; overflow:visible; border-radius:10px; border:1px solid rgba(0,0,0,0.1); margin:0; background:#fff;">
+                                                                    <div class="cont_gallery_list_img">
+                                                                        <img src="https://img.79plus.co.kr/megahp/manager/upload/menu/20251210220424_1765371864836_qT3YURmvI0.jpg" alt="감튀스틱 밀크쉐이크">
+                                                                    </div>
+                                                                    <div class="cont_text_box">
+                                                                        <div class="cont_text">
+                                                                            <div class="cont_text_inner text_wrap cont_text_title">
+                                                                                <div class="text text1">
+                                                                                    <b>감튀스틱 밀크쉐이크</b>
+                                                                                </div>
+                                                                            </div>
+                                                                            <div class="cont_text_inner text_wrap cont_text_info">
+                                                                                <div class="text text1">French Fries Milkshake</div>
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="cont_text cont_text_info">
+                                                                            <div class="text_wrap">
+                                                                                <div class="text text2">부드럽고 달콤한 밀크쉐이크에 바삭한 감자튀김스틱을 더해 짭짤함과 달콤함이 어우러지는 단짠 매력의 겨울시즌 한정 밀크쉐이크</div>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </li>
+                                                            <li class="swiper-slide" style="opacity:1; overflow:visible; width:100% !important;">
+                                                                <div class="cont_gallery_list_box" style="height:100%; overflow:visible; border-radius:10px; border:1px solid rgba(0,0,0,0.1); margin:0; background:#fff;">
+                                                                    <div class="cont_gallery_list_img">
+                                                                        <img src="https://img.79plus.co.kr/megahp/manager/upload/menu/20251210220245_1765371765806_ZfLoqiyCTj.png" alt="메뉴">
+                                                                    </div>
+                                                                    <div class="cont_text_box">
+                                                                        <div class="cont_text">
+                                                                            <div class="cont_text_inner text_wrap cont_text_title">
+                                                                                <div class="text text1">
+                                                                                    <b></b>
+                                                                                </div>
+                                                                            </div>
+                                                                            <div class="cont_text_inner text_wrap cont_text_info">
+                                                                                <div class="text text1"></div>
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="cont_text cont_text_info">
+                                                                            <div class="text_wrap">
+                                                                                <div class="text text2"></div>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </li>
+                                                            <li class="swiper-slide" style="opacity:1; overflow:visible; width:100% !important;">
+                                                                <div class="cont_gallery_list_box" style="height:100%; overflow:visible; border-radius:10px; border:1px solid rgba(0,0,0,0.1); margin:0; background:#fff;">
+                                                                    <div class="cont_gallery_list_img">
+                                                                        <img src="https://img.79plus.co.kr/megahp/manager/upload/menu/20251210220106_1765371666368_HnJmVnb5z3.png" alt="메뉴">
+                                                                    </div>
+                                                                    <div class="cont_text_box">
+                                                                        <div class="cont_text">
+                                                                            <div class="cont_text_inner text_wrap cont_text_title">
+                                                                                <div class="text text1">
+                                                                                    <b></b>
+                                                                                </div>
+                                                                            </div>
+                                                                            <div class="cont_text_inner text_wrap cont_text_info">
+                                                                                <div class="text text1"></div>
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="cont_text cont_text_info">
+                                                                            <div class="text_wrap">
+                                                                                <div class="text text2"></div>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </li>
+                                                            <li class="swiper-slide" style="opacity:1; overflow:visible; width:100% !important;">
+                                                                <div class="cont_gallery_list_box" style="height:100%; overflow:visible; border-radius:10px; border:1px solid rgba(0,0,0,0.1); margin:0; background:#fff;">
+                                                                    <div class="cont_gallery_list_img">
+                                                                        <img src="https://img.79plus.co.kr/megahp/manager/upload/menu/20251210220937_1765372177759_FI2K4e3hEe.png" alt="메뉴">
+                                                                    </div>
+                                                                    <div class="cont_text_box">
+                                                                        <div class="cont_text">
+                                                                            <div class="cont_text_inner text_wrap cont_text_title">
+                                                                                <div class="text text1">
+                                                                                    <b></b>
+                                                                                </div>
+                                                                            </div>
+                                                                            <div class="cont_text_inner text_wrap cont_text_info">
+                                                                                <div class="text text1"></div>
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="cont_text cont_text_info">
+                                                                            <div class="text_wrap">
+                                                                                <div class="text text2"></div>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </li>
+                                                            <li class="swiper-slide" style="opacity:1; overflow:visible; width:100% !important;">
+                                                                <div class="cont_gallery_list_box" style="height:100%; overflow:visible; border-radius:10px; border:1px solid rgba(0,0,0,0.1); margin:0; background:#fff;">
+                                                                    <div class="cont_gallery_list_img" style="position:relative; overflow:visible; width:100% !important; min-height:500px; padding-top:50px; display:flex; align-items:flex-end; justify-content:center;">
+                                                                        <img src="https://img.79plus.co.kr/megahp/manager/upload/menu/20251210220621_1765371981583_lnOltIAEKR.png" alt="메뉴" style="position:relative; width:100%; height:auto; display:block; max-width:100%; object-fit:contain;">
+                                                                    </div>
+                                                                    <div class="cont_text_box">
+                                                                        <div class="cont_text">
+                                                                            <div class="cont_text_inner text_wrap cont_text_title">
+                                                                                <div class="text text1">
+                                                                                    <b></b>
+                                                                                </div>
+                                                                            </div>
+                                                                            <div class="cont_text_inner text_wrap cont_text_info">
+                                                                                <div class="text text1"></div>
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="cont_text cont_text_info">
+                                                                            <div class="text_wrap">
+                                                                                <div class="text text2"></div>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </li>
+                                                            <li class="swiper-slide" style="opacity:1; overflow:visible; width:100% !important;">
+                                                                <div class="cont_gallery_list_box" style="height:100%; overflow:visible; border-radius:10px; border:1px solid rgba(0,0,0,0.1); margin:0; background:#fff;">
+                                                                    <div class="cont_gallery_list_img" style="position:relative; overflow:visible; width:100% !important; min-height:500px; padding-top:50px; display:flex; align-items:flex-end; justify-content:center;">
+                                                                        <img src="https://img.79plus.co.kr/megahp/manager/upload/menu/20251210221138_1765372298850_VHrPG40Uqa.png" alt="메뉴" style="position:relative; width:100%; height:auto; display:block; max-width:100%; object-fit:contain;">
+                                                                    </div>
+                                                                    <div class="cont_text_box">
+                                                                        <div class="cont_text">
+                                                                            <div class="cont_text_inner text_wrap cont_text_title">
+                                                                                <div class="text text1">
+                                                                                    <b></b>
+                                                                                </div>
+                                                                            </div>
+                                                                            <div class="cont_text_inner text_wrap cont_text_info">
+                                                                                <div class="text text1"></div>
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="cont_text cont_text_info">
+                                                                            <div class="text_wrap">
+                                                                                <div class="text text2"></div>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </li>
+                                                            <li class="swiper-slide" style="opacity:1; overflow:visible; width:100% !important;">
+                                                                <div class="cont_gallery_list_box" style="height:100%; overflow:visible; border-radius:10px; border:1px solid rgba(0,0,0,0.1); margin:0; background:#fff;">
+                                                                    <div class="cont_gallery_list_img" style="position:relative; overflow:visible; width:100% !important; min-height:500px; padding-top:50px; display:flex; align-items:flex-end; justify-content:center;">
+                                                                        <img src="https://img.79plus.co.kr/megahp/manager/upload/menu/20251204112425_1764815065116_N_nWBzwTMt.png" alt="메뉴" style="position:relative; width:100%; height:auto; display:block; max-width:100%; object-fit:contain;">
+                                                                    </div>
+                                                                    <div class="cont_text_box">
+                                                                        <div class="cont_text">
+                                                                            <div class="cont_text_inner text_wrap cont_text_title">
+                                                                                <div class="text text1">
+                                                                                    <b></b>
+                                                                                </div>
+                                                                            </div>
+                                                                            <div class="cont_text_inner text_wrap cont_text_info">
+                                                                                <div class="text text1"></div>
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="cont_text cont_text_info">
+                                                                            <div class="text_wrap">
+                                                                                <div class="text text2"></div>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </li>
+                                                        </ul>
+                                                        <div class="swiper-button-next"></div>
+                                                        <div class="swiper-button-prev"></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 04 - 매장 -->
+            <div id="section04" class="cont_box section section_store" data-anchor="store">
+                <div class="section_inner">
+                    <div class="section_middle">
+                        <div class="cont_boxs">
+                            <div class="cont_list cont_list_content">
+                                <ul style="display:flex; width:100%; flex-wrap:wrap; align-items:center;">
+                                    <li style="display:inline-block; vertical-align:middle; margin-right:50px; margin-top:0; width:calc(50% - 25px);">
+                                        <div class="cont_title_wrap">
+                                            <div class="cont_title_info">오시는 길</div>
+                                            <div class="cont_title robo section_main_fade animation_fade_up animation03">
+                                                <h2>OFFICE MAP</h2>
+                                            </div>
+                                        </div>
+                                        <div class="cont_text_box">
+                                            <div class="cont_text cont_text_title section_main_fade animation_fade_up animation04">
+                                                <b>메가MGC커피 본사 오시는 길</b>
+                                            </div>
+                                            <div class="cont_text section_main_fade animation_fade_up animation05">
+                                                서울특별시 강남구 강남대로 518 11층, 13층, (주)앤하우스<br>
+                                                지번: 서울특별시 강남구 논현동 164-1<br>
+                                                Tel. 1588-0656 | Fax. 02-325-5199
+                                            </div>
+                                            <div class="cont_text section_main_fade animation_fade_up animation06">
+                                                <a href="/about/map/">
+                                                    <div class="input_btn_wrap input_wrap3 input_width">
+                                                        <input type="button" value="오시는 길" class="btn btn1 btn_ani">
+                                                    </div>
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </li>
+                                    <li style="display:inline-block; vertical-align:middle; margin-right:0; margin-top:0; width:calc(50% - 25px);">
+                                        <div class="map_wrap">
+                                            <!-- 지도 영역 -->
+                                            <div id="map" style="width:100%;height:400px;"></div>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 05 - 소식 -->
+            <div id="section05" class="cont_box section section_news" data-anchor="news">
+                <div class="section_inner">
+                    <div class="section_middle">
+                        <div class="cont_boxs">
+                            <div class="cont_title_wrap text_center">
+                                <div class="cont_title_info">메가MGC커피 소식</div>
+                                <div class="cont_title robo section_main_fade animation_fade_up animation03">
+                                    <h2><span class="cont_title_bg">MEGA NEWS</span></h2>
+                                </div>
+                            </div>
+                            <div class="cont_text_wrap">
+                                <div class="cont_tab">
+                                    <ul>
+                                        <li class="check"><a href="/bbs/notice">공지사항</a></li>
+                                        <li><a href="/bbs/faq">FAQ</a></li>
+                                    </ul>
+                                </div>
+                                <div class="cont_list cont_list_content">
+                                    <ul style="display:flex; width:100%; flex-wrap:wrap;">
+                                        <li style="display:inline-block; vertical-align:middle; margin-right:0; margin-top:0; width:100%;">
+                                            <div class="cont_text">최신 공지사항 및 FAQ를 확인하세요.</div>
+                                        </li>
+                                    </ul>
+                                </div>
+                                <div class="cont_text_wrap text_center">
+                                    <div class="cont_text_box">
+                                        <div class="cont_text">
+                                            <a href="/bbs/notice">
+                                                <div class="input_btn_wrap input_wrap3 input_width">
+                                                    <input type="button" value="공지사항 더보기" class="btn btn1 btn_ani">
+                                                </div>
+                                            </a>
+                                        </div>
+                                        <div class="cont_text">
+                                            <a href="/bbs/faq">
+                                                <div class="input_btn_wrap input_wrap3 input_width">
+                                                    <input type="button" value="FAQ 더보기" class="btn btn1 btn_ani">
+                                                </div>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 06 - 이벤트 -->
+            <div id="section06" class="cont_box section section_event" data-anchor="event">
+                <div class="section_inner">
+                    <div class="section_middle">
+                        <div class="cont_boxs">
+                            <div class="cont_title_wrap text_center">
+                                <div class="cont_title_info">메가MGC커피 소식</div>
+                                <div class="cont_title robo section_main_fade animation_fade_up animation03">
+                                    <h2><span class="cont_title_bg">MEGA EVENT</span></h2>
+                                </div>
+                            </div>
+                            <div class="cont_text_wrap">
+                                <div class="cont_text_box">
+                                    <div class="cont_text">
+                                        <b>메가MGC커피 이벤트</b>
+                                    </div>
+                                    <div class="cont_text">다양한 이벤트를 확인하고 참여해보세요!</div>
+                                </div>
+                                <div class="cont_list cont_list4 cont_list_m cont_list_m2 cont_gallery_list board_list_gallery">
+                                    <ul style="display:flex; width:100%; flex-wrap:wrap;">
+                                        <li style="display:inline-block; vertical-align:top; margin-right:20px; margin-top:20px; width:calc(25% - 15px);">
+                                            <a href="/bbs/detail/?YmJzX2lkeD01MzcmYmJzX2NhdGVnb3J5PTMmYmJzX2RldGFpbF9jYXRlZ29yeT0mYmJzX3BhZ2U9MQ==">
+                                                <div class="cont_gallery_list_box">
+                                                    <div class="cont_gallery_list_img cont_gallery_list_img_height">
+                                                        <img src="https://img.79plus.co.kr/megahp/manager/upload/bbs/20251210221948_1783026516097_f_r7MqK63Z.jpg" alt="이벤트 이미지">
+                                                    </div>
+                                                    <div class="cont_text_box">
+                                                        <div class="cont_text cont_text_title">
+                                                            <div class="text_wrap">
+                                                                <div class="text text1">
+                                                                    <div class="text_wrap">
+                                                                        <div class="text text1">[이벤트] 두 번째 겨울시즌 출시 기념 이벤트</div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="cont_text cont_text_info">
+                                                            <div class="text_wrap">
+                                                                <div class="text text2">2025-12-10</div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </a>
+                                        </li>
+                                        <li style="display:inline-block; vertical-align:top; margin-right:20px; margin-top:20px; width:calc(25% - 15px);">
+                                            <a href="/bbs/detail/?YmJzX2lkeD01MzYmYmJzX2NhdGVnb3J5PTMmYmJzX2RldGFpbF9jYXRlZ29yeT0mYmJzX3BhZ2U9MQ==">
+                                                <div class="cont_gallery_list_box">
+                                                    <div class="cont_gallery_list_img cont_gallery_list_img_height">
+                                                        <img src="https://img.79plus.co.kr/megahp/manager/upload/bbs/20251210154143_1783002392404_b1fqvuxZZ0.jpg" alt="이벤트 이미지">
+                                                    </div>
+                                                    <div class="cont_text_box">
+                                                        <div class="cont_text cont_text_title">
+                                                            <div class="text_wrap">
+                                                                <div class="text text1">
+                                                                    <div class="text_wrap">
+                                                                        <div class="text text1">[제휴] 메가MGC커피 X KT구독팩 출시</div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="cont_text cont_text_info">
+                                                            <div class="text_wrap">
+                                                                <div class="text text2">2025-12-10</div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </a>
+                                        </li>
+                                        <li style="display:inline-block; vertical-align:top; margin-right:20px; margin-top:20px; width:calc(25% - 15px);">
+                                            <a href="/bbs/detail/?YmJzX2lkeD01MzQmYmJzX2NhdGVnb3J5PTMmYmJzX2RldGFpbF9jYXRlZ29yeT0mYmJzX3BhZ2U9MQ==">
+                                                <div class="cont_gallery_list_box">
+                                                    <div class="cont_gallery_list_img cont_gallery_list_img_height">
+                                                        <img src="https://img.79plus.co.kr/megahp/manager/upload/bbs/20251210111438_1782986206967_wwjFjPAE2G.png" alt="이벤트 이미지">
+                                                    </div>
+                                                    <div class="cont_text_box">
+                                                        <div class="cont_text cont_text_title">
+                                                            <div class="text_wrap">
+                                                                <div class="text text1">
+                                                                    <div class="text_wrap">
+                                                                        <div class="text text1">[제휴] 이제 MGC에서도 페이코 식권 사용 가능!</div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="cont_text cont_text_info">
+                                                            <div class="text_wrap">
+                                                                <div class="text text2">2025-12-10</div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </div>
+                                <div class="cont_text_wrap text_center">
+                                    <div class="cont_text_box">
+                                        <div class="cont_text">전체 매장 및 각 매장에서 다양한 이벤트가 진행중 입니다.</div>
+                                        <div class="cont_text">
+                                            <a href="/bbs/event">
+                                                <div class="input_btn_wrap input_wrap3 input_width">
+                                                    <input type="button" value="이벤트 더보기" class="btn btn1 btn_ani">
+                                                </div>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 07 - FOOT -->
+            <div id="section07" class="cont_box section section_foot" data-anchor="foot">
+                <div class="section_inner">
+                    <div class="foot_menu_wrap">
+                        <div class="foot_menu">
+                            <div class="cont_list">
+                                <ul>
+                                    <li><a class="modal_open modal_open_policy1"><b>이용약관</b></a></li>
+                                    <li><a href="/common/policy/privacy_policy.php"><b>개인정보처리방침</b></a></li>
+                                    <li><a href="/common/policy/service_policy.php"><b>멤버십 이용약관</b></a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="foot_wrap">
+                        <div class="foot">
+                            <div class="cont_list cont_list_content">
+                                <ul>
+                                    <li>
+                                        <div class="cont_text">
+                                            <div class="cont_list cont_list_m cont_list_m1">
+                                                <ul>
+                                                    <li>
+                                        <div class="foot_logo">
+                                            <img src="https://img.79plus.co.kr/megahp/common/img/logo_w.png" alt="메가MGC커피 로고">
+                                        </div>
+                                                    </li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                        <div class="cont_text foot_info">
+                                            <div class="cont_list cont_list_small cont_list_width_m">
+                                                <ul>
+                                                    <li><b>주식회사 앤하우스</b></li>
+                                                    <li>대표자 김대영</li>
+                                                    <li>창업상담 1588-0656</li>
+                                                    <li>고객센터 1588-8298</li>
+                                                    <li>FAX 02-325-5199</li>
+                                                    <li>사업자등록번호 105-87-51367</li>
+                                                    <li>서울특별시 강남구 강남대로 518 11층, 13층 (주)앤하우스</li>
+                                                    <li>개인정보보호 책임자 이종원</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <div class="cont_list cont_list6 pc">
+                                            <ul>
+                                                <li>
+                                                    <div class="cont_text cont_text_title">메가 스토리</div>
+                                                    <div class="cont_text">
+                                                        <div class="cont_list cont_list1 cont_list_small cont_list_small1">
+                                                            <ul>
+                                                                <li><a href="/about/brand/">브랜드</a></li>
+                                                                <li><a href="/about/bi/">BI</a></li>
+                                                            </ul>
+                                                        </div>
+                                                    </div>
+                                                </li>
+                                                <li>
+                                                    <div class="cont_text cont_text_title">메뉴소개</div>
+                                                    <div class="cont_text">
+                                                        <div class="cont_list cont_list1 cont_list_small cont_list_small1">
+                                                            <ul>
+                                                                <li><a href="/menu/?menu_category1=1&menu_category2=1">음료</a></li>
+                                                            </ul>
+                                                        </div>
+                                                    </div>
+                                                </li>
+                                                <li>
+                                                    <div class="cont_text cont_text_title">매장</div>
+                                                    <div class="cont_text">
+                                                        <div class="cont_list cont_list1 cont_list_small cont_list_small1">
+                                                            <ul>
+                                                                <li><a href="/about/map/">오시는 길</a></li>
+                                                            </ul>
+                                                        </div>
+                                                    </div>
+                                                </li>
+                                                <li>
+                                                    <div class="cont_text cont_text_title">소식</div>
+                                                    <div class="cont_text">
+                                                        <div class="cont_list cont_list1 cont_list_small cont_list_small1">
+                                                            <ul>
+                                                                <li><a href="/bbs/notice">공지사항</a></li>
+                                                                <li><a href="/bbs/faq">FAQ</a></li>
+                                                            </ul>
+                                                        </div>
+                                                    </div>
+                                                </li>
+                                                <li>
+                                                    <div class="cont_text cont_text_title">이벤트</div>
+                                                    <div class="cont_text">
+                                                        <div class="cont_list cont_list1 cont_list_small cont_list_small1">
+                                                            <ul>
+                                                                <li><a href="/bbs/event">이벤트</a></li>
+                                                            </ul>
+                                                        </div>
+                                                    </div>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- 섹션 네비게이션 -->
+    <div class="chap_list_wrap robo">
+        <ul>
+            <li class="chap_list on">
+                <span></span>
+                <div class="chap_list_wrap_title">MAIN</div>
+            </li>
+            <li class="chap_list">
+                <span></span>
+                <div class="chap_list_wrap_title">메가 스토리</div>
+            </li>
+            <li class="chap_list">
+                <span></span>
+                <div class="chap_list_wrap_title">메뉴소개</div>
+            </li>
+            <li class="chap_list">
+                <span></span>
+                <div class="chap_list_wrap_title">매장</div>
+            </li>
+            <li class="chap_list">
+                <span></span>
+                <div class="chap_list_wrap_title">소식</div>
+            </li>
+            <li class="chap_list">
+                <span></span>
+                <div class="chap_list_wrap_title">이벤트</div>
+            </li>
+        </ul>
+    </div>
+
+    <!-- 상단 이동 버튼 -->
+    <a href="javascript:go_top()">
+        <div class="go_top_wrap">
+            <div class="go_top"></div>
+        </div>
+    </a>
+
+    <!-- 모달 -->
+    <div class="overlay none"></div>
+    <div class="modal">
+        <div class="modal-dialog">
+            <div class="modal-content"></div>
+        </div>
+    </div>
+
+    <script>
+        $(document).ready(function(){
+            $("body").addClass("main_body");
+
+            // 뷰포트 강제 리셋 (모바일 뷰포트 인식 문제 해결)
+            if (window.innerWidth <= 768) {
+                var viewport = document.querySelector('meta[name="viewport"]');
+                if (viewport) {
+                    viewport.setAttribute('content', 'width=device-width, initial-scale=1.0, maximum-scale=1.0');
+                }
+            }
+
+            // 로그인 상태 확인
+            checkLoginStatus();
+
+            fullpage();
+        });
+
+        // 로그인 상태 체크 함수
+        function checkLoginStatus() {
+            const accessToken = localStorage.getItem('accessToken');
+            const userName = localStorage.getItem('userName');
+
+            if (accessToken && userName) {
+                // 로그인 상태
+                $('#guestState').hide();
+                $('#memberState').show();
+                $('#userName').text(userName + '님');
+            } else {
+                // 비로그인 상태
+                $('#guestState').show();
+                $('#memberState').hide();
+            }
+        }
+
+        // 로그아웃 처리
+        $(document).on('click', '#logoutBtn', function(e) {
+            e.preventDefault();
+
+            // localStorage 클리어
+            localStorage.removeItem('accessToken');
+            localStorage.removeItem('refreshToken');
+            localStorage.removeItem('userId');
+            localStorage.removeItem('userName');
+            localStorage.removeItem('userRole');
+
+            // 페이지 새로고침
+            window.location.reload();
+        });
+
+        // 드롭다운 토글
+        $(document).on('click', '.head_login_trigger', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            $('.head_login_wrap').toggleClass('active');
+        });
+
+        // 외부 클릭 시 드롭다운 닫기
+        $(document).on('click', function(e) {
+            if (!$(e.target).closest('.head_login_wrap').length) {
+                $('.head_login_wrap').removeClass('active');
+            }
+        });
+
+        function fullpage() {
+            var ChapList = $(".chap_list_wrap ul li");
+            $(".main").fullpage({
+                anchors: ["main", "story", "menu", "store", "news", "event", "foot"],
+                onLeave: function(index, nextIndex, direction){
+                    ChapList.removeClass("on");
+                    ChapList.eq(nextIndex-1).addClass("on");
+                    
+                    if ( nextIndex !== 1 ) {
+                        $(".head_wrap").addClass("head_fixed");
+                    } else {
+                        $(".head_wrap").removeClass("head_fixed");
+                    }
+                },
+                afterLoad: function(anchorLink, index){
+                    $(".section").eq(index-1).find(".cont_title_bg").addClass("cont_title_bg_active");
+                },
+                afterRender: function(anchorLink, index){
+                    ChapList.each(function(idx){
+                        $(this).click(function(){
+                            $.fn.fullpage.moveTo(idx+1);
+                        });
+                    });
+                    $(".scroll_down_icon_wrap").click(function(){
+                        $.fn.fullpage.moveTo(2);
+                    });
+                },
+            });
+        }
+
+        // 헤더 메뉴 호버
+        $(".head_wrap .head .head_menu > ul > li").hover(function() {
+            if ( $(".head_menu_wrap").is(".right0") == false ) {
+                $(".head_wrap .head .head_menu > ul > li").removeClass("check");
+                $(this).addClass("check");
+                $(".head_menu_down_menu").stop().slideDown("fast");
+            };
+        }, function() {
+            $(".head_wrap .head .head_menu > ul > li").removeClass("check");
+        });
+
+        $(".head_wrap").hover(function() {
+            $(this).addClass("head_over");
+        }, function() {
+            if ( $(".head_menu_wrap").is(".right0") == false ) {
+                $(this).removeClass("head_over");
+                $(".head_wrap .head .head_menu > ul > li").removeClass("check");
+                $(".head_menu_down_menu").stop().slideUp("fast");
+            }
+        });
+
+        // 모바일 메뉴
+        $(".mobile_menu_icon").click(function(){
+            $(".head_wrap").addClass("head_over");
+            $(this).toggleClass("mobile_menu_icon_open");
+            if ( $(this).is(".mobile_menu_icon_open") ) {
+                $(".head_menu_wrap").addClass("right0");
+            } else {
+                $(".head_menu_wrap").removeClass("right0");
+            }
+        });
+
+
+        // 스크롤 시 헤더 고정
+        $(window).scroll(function() {
+            if ( $(document).scrollTop() > $(".cont_wrap").offset().top ) {
+                $(".head_wrap").addClass("head_fixed");
+            } else {
+                $(".head_wrap").removeClass("head_fixed");
+            }
+        });
+
+        // AOS 초기화
+        AOS.init({
+            duration: 1200,
+        });
+
+        // 메인 슬라이더
+        var section_main_swiper1 = new Swiper(".section_main_swiper1", {
+            slidesPerView: 1,
+            spaceBetween: 0,
+            loop: false,
+            autoplay: false,
+            navigation: {
+                nextEl: ".swiper-button-next",
+                prevEl: ".swiper-button-prev",
+            },
+            pagination: {
+                el: ".swiper-pagination",
+                type: "bullets",
+                clickable: true,
+            },
+        });
+
+        // 메뉴 슬라이더
+        new Swiper(".section_menu_swiper", {
+            loop: false,
+            slidesPerView: 1,
+            spaceBetween: 15,
+            autoplay: {
+                delay: 5000,
+            },
+            breakpoints: {
+                1280: {
+                    slidesPerView: 1,
+                },
+                760: {
+                    slidesPerView: 2,
+                },
+            },
+            navigation: {
+                nextEl: ".swiper-button-next",
+                prevEl: ".swiper-button-prev",
+            },
+        });
+    </script>
+</body>
+</html>

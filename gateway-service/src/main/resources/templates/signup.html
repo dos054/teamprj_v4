@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <title>회원가입 - 메가MGC커피</title>
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@900&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@100;300;400;500;600;700;900&display=swap">
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v6.0.0/css/all.css">
+    <link rel="stylesheet" href="https://img.79plus.co.kr/megahp/common/css/bootstrap.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+    <link rel="stylesheet" href="https://img.79plus.co.kr/megahp/common/css/simple-line-icons.min.css">
+    <link rel="stylesheet" href="https://img.79plus.co.kr/megahp/common/css/style.css?ver=202508271051">
+    <link rel="stylesheet" href="https://img.79plus.co.kr/megahp/common/css/animate.css">
+    <link rel="stylesheet" href="https://img.79plus.co.kr/megahp/common/css/aos.css?ver=202508271045">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            background: #fff;
+            min-height: 100vh;
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            padding-top: 80px;
+        }
+        .signup_wrap {
+            width: 100%;
+            max-width: 500px;
+            padding: 40px 20px;
+        }
+        .signup_header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+        .signup_logo {
+            display: flex;
+            align-items: center;
+        }
+        .signup_logo img {
+            height: 40px;
+            max-width: 100%;
+        }
+        .signup_content {
+            background: #fff;
+        }
+        .signup_form {
+            margin-bottom: 20px;
+        }
+        .signup_form_item {
+            margin-bottom: 20px;
+            position: relative;
+        }
+        .signup_form_label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+        }
+        .signup_form_label .required {
+            color: #d32f2f;
+            margin-left: 4px;
+        }
+        .signup_form_input {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            color: #333;
+            box-sizing: border-box;
+        }
+        .signup_form_input:focus {
+            outline: none;
+            border-color: #ffd700;
+        }
+        .signup_form_input::placeholder {
+            color: #999;
+        }
+        .signup_form_input.error {
+            border-color: #d32f2f;
+        }
+        .signup_form_error {
+            font-size: 12px;
+            color: #d32f2f;
+            margin-top: 5px;
+            display: none;
+        }
+        .signup_form_error.show {
+            display: block;
+        }
+        .signup_form_success {
+            font-size: 12px;
+            color: #155724;
+            margin-top: 5px;
+            display: none;
+        }
+        .signup_form_success.show {
+            display: block;
+        }
+        .signup_email_wrap {
+            display: flex;
+            gap: 10px;
+        }
+        .signup_email_input {
+            flex: 1;
+        }
+        .signup_email_btn {
+            padding: 14px 20px;
+            background: #ffd700;
+            border: none;
+            border-radius: 8px;
+            color: #333;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: background 0.2s;
+        }
+        .signup_email_btn:hover {
+            background: #e6c200;
+        }
+        .signup_email_btn:disabled {
+            background: #e0e0e0;
+            color: #999;
+            cursor: not-allowed;
+        }
+        .signup_submit_btn {
+            width: 100%;
+            padding: 16px;
+            background: #ffd700;
+            border: none;
+            border-radius: 8px;
+            color: #333;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s;
+            margin-top: 10px;
+        }
+        .signup_submit_btn:hover {
+            background: #e6c200;
+        }
+        .signup_submit_btn:disabled {
+            background: #e0e0e0;
+            color: #999;
+            cursor: not-allowed;
+        }
+        .signup_links {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .signup_links a {
+            font-size: 14px;
+            color: #666;
+            text-decoration: none;
+            position: relative;
+        }
+        .signup_links a:not(:last-child)::after {
+            content: '|';
+            position: absolute;
+            right: -10px;
+            color: #ccc;
+        }
+        .signup_links a:hover {
+            color: #ffd700;
+        }
+        @media (max-width: 768px) {
+            .signup_wrap {
+                padding: 20px;
+            }
+            .signup_header {
+                margin-bottom: 30px;
+            }
+            .signup_email_wrap {
+                flex-direction: column;
+            }
+            .signup_email_btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="signup_wrap">
+        <div class="signup_header">
+            <div class="signup_logo">
+                <img src="https://img.79plus.co.kr/megahp/common/img/new_logo_b.png" alt="메가MGC커피 로고">
+            </div>
+        </div>
+
+        <div class="signup_content">
+            <form class="signup_form" id="signupForm">
+                <div class="signup_form_item">
+                    <label class="signup_form_label">
+                        이름
+                        <span class="required">*</span>
+                    </label>
+                    <input type="text" class="signup_form_input" id="signupName" placeholder="이름을 입력해주세요" required>
+                    <div class="signup_form_error" id="nameError">이름을 입력해주세요.</div>
+                </div>
+
+                <div class="signup_form_item">
+                    <label class="signup_form_label">
+                        아이디
+                        <span class="required">*</span>
+                    </label>
+                    <input type="text" class="signup_form_input" id="signupId" placeholder="아이디를 입력해주세요" required>
+                    <div class="signup_form_error" id="idError">아이디를 입력해주세요.</div>
+                    <div class="signup_form_success" id="idSuccess">사용 가능한 아이디입니다.</div>
+                </div>
+
+                <div class="signup_form_item">
+                    <label class="signup_form_label">
+                        비밀번호
+                        <span class="required">*</span>
+                    </label>
+                    <input type="password" class="signup_form_input" id="signupPassword" placeholder="비밀번호를 입력해주세요" required>
+                    <div class="signup_form_error" id="passwordError">비밀번호를 입력해주세요.</div>
+                </div>
+
+                <div class="signup_form_item">
+                    <label class="signup_form_label">
+                        비밀번호 재확인
+                        <span class="required">*</span>
+                    </label>
+                    <input type="password" class="signup_form_input" id="signupPasswordConfirm" placeholder="비밀번호를 다시 입력해주세요" required>
+                    <div class="signup_form_error" id="passwordConfirmError">비밀번호가 일치하지 않습니다.</div>
+                    <div class="signup_form_success" id="passwordConfirmSuccess">비밀번호가 일치합니다.</div>
+                </div>
+
+                <div class="signup_form_item">
+                    <label class="signup_form_label">
+                        이메일
+                        <span class="required">*</span>
+                    </label>
+                    <div class="signup_email_wrap">
+                        <div class="signup_email_input">
+                            <input type="email" class="signup_form_input" id="signupEmail" placeholder="이메일을 입력해주세요" required>
+                        </div>
+                        <button type="button" class="signup_email_btn" id="emailSendBtn">인증번호 발송</button>
+                    </div>
+                    <div class="signup_form_error" id="emailError">이메일을 입력해주세요.</div>
+                    <div class="signup_form_success" id="emailSuccess">인증번호가 발송되었습니다.</div>
+                </div>
+
+                <div class="signup_form_item">
+                    <label class="signup_form_label">
+                        인증번호
+                        <span class="required">*</span>
+                    </label>
+                    <div class="signup_email_wrap">
+                        <div class="signup_email_input">
+                            <input type="text" class="signup_form_input" id="signupEmailCode" placeholder="인증번호를 입력해주세요" maxlength="6">
+                        </div>
+                        <button type="button" class="signup_email_btn" id="emailVerifyBtn">인증번호 확인</button>
+                    </div>
+                    <div class="signup_form_error" id="emailCodeError">인증번호를 입력해주세요.</div>
+                    <div class="signup_form_success" id="emailCodeSuccess">이메일 인증이 완료되었습니다.</div>
+                </div>
+
+                <button type="submit" class="signup_submit_btn" id="signupSubmitBtn" disabled>회원가입</button>
+            </form>
+
+            <div class="signup_links">
+                <a href="/login">로그인</a>
+                <a href="/find_id.html">아이디 찾기</a>
+                <a href="/find_password.html">비밀번호 찾기</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery.min.js"></script>
+    <script>
+        $(document).ready(function() {
+            // API 베이스 URL (게이트웨이 또는 직접 member-service)
+            const API_BASE = 'http://localhost:8004';
+            
+            var emailAuthVerified = false;
+            var verificationCode = ''; // 저장된 인증코드
+
+            // 아이디 중복 확인 (입력 후 포커스 아웃 시)
+            $('#signupId').on('blur', function() {
+                var userId = $(this).val().trim();
+                if (!userId) return;
+
+                $.ajax({
+                    url: API_BASE + '/api/auth/check-userid',
+                    type: 'GET',
+                    data: { userId: userId },
+                    success: function(res) {
+                        if (res.data && res.data.available) {
+                            $('#idError').removeClass('show');
+                            $('#idSuccess').addClass('show');
+                        } else {
+                            $('#idError').text('이미 사용 중인 아이디입니다.').addClass('show');
+                            $('#idSuccess').removeClass('show');
+                        }
+                        checkFormValid();
+                    },
+                    error: function(err) {
+                        console.error('아이디 중복 확인 실패:', err);
+                    }
+                });
+            });
+
+            // 비밀번호 재확인 검증
+            $('#signupPasswordConfirm').on('input', function() {
+                var password = $('#signupPassword').val();
+                var passwordConfirm = $(this).val();
+                
+                if (passwordConfirm === '') {
+                    $('#passwordConfirmError').removeClass('show');
+                    $('#passwordConfirmSuccess').removeClass('show');
+                } else if (password === passwordConfirm) {
+                    $('#passwordConfirmError').removeClass('show');
+                    $('#passwordConfirmSuccess').addClass('show');
+                } else {
+                    $('#passwordConfirmError').addClass('show');
+                    $('#passwordConfirmSuccess').removeClass('show');
+                }
+                checkFormValid();
+            });
+
+            // 인증번호 발송 버튼 클릭
+            $('#emailSendBtn').on('click', function() {
+                var email = $('#signupEmail').val().trim();
+                var btn = $(this);
+                
+                if (!email) {
+                    $('#emailError').text('이메일을 입력해주세요.').addClass('show');
+                    $('#emailSuccess').removeClass('show');
+                    return;
+                }
+                
+                var emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailRegex.test(email)) {
+                    $('#emailError').text('올바른 이메일 형식을 입력해주세요.').addClass('show');
+                    $('#emailSuccess').removeClass('show');
+                    return;
+                }
+                
+                btn.prop('disabled', true).text('발송 중...');
+                
+                // 실제 API 호출
+                $.ajax({
+                    url: API_BASE + '/api/auth/email/send-code',
+                    type: 'POST',
+                    contentType: 'application/json',
+                    data: JSON.stringify({
+                        email: email,
+                        purpose: 'register'
+                    }),
+                    success: function(res) {
+                        if (res.success) {
+                            $('#emailError').removeClass('show');
+                            $('#emailSuccess').text('인증번호가 발송되었습니다. (3분 내 입력)').addClass('show');
+                            btn.text('재발송');
+                            
+                            // 3분 후 버튼 활성화
+                            setTimeout(function() {
+                                btn.prop('disabled', false);
+                            }, 180000);
+                        } else {
+                            $('#emailError').text(res.message || '인증번호 발송에 실패했습니다.').addClass('show');
+                            $('#emailSuccess').removeClass('show');
+                            btn.prop('disabled', false).text('인증번호 발송');
+                        }
+                    },
+                    error: function(err) {
+                        console.error('인증번호 발송 실패:', err);
+                        var errMsg = '인증번호 발송에 실패했습니다.';
+                        if (err.responseJSON) {
+                            errMsg = err.responseJSON.message || errMsg;
+                            if (err.responseJSON.errorCode === 'TOO_MANY_REQUESTS') {
+                                errMsg = '잠시 후 다시 시도해주세요. (' + err.responseJSON.retryAfter + '초)';
+                            }
+                        }
+                        $('#emailError').text(errMsg).addClass('show');
+                        $('#emailSuccess').removeClass('show');
+                        btn.prop('disabled', false).text('인증번호 발송');
+                    }
+                });
+            });
+
+            // 인증번호 확인 버튼 클릭
+            $('#emailVerifyBtn').on('click', function() {
+                var email = $('#signupEmail').val().trim();
+                var code = $('#signupEmailCode').val().trim();
+                var btn = $(this);
+                
+                if (!code) {
+                    $('#emailCodeError').text('인증번호를 입력해주세요.').addClass('show');
+                    $('#emailCodeSuccess').removeClass('show');
+                    return;
+                }
+                
+                btn.prop('disabled', true).text('확인 중...');
+                
+                // 실제 API 호출
+                $.ajax({
+                    url: API_BASE + '/api/auth/email/verify-code',
+                    type: 'POST',
+                    contentType: 'application/json',
+                    data: JSON.stringify({
+                        email: email,
+                        verificationCode: code
+                    }),
+                    success: function(res) {
+                        if (res.success) {
+                            emailAuthVerified = true;
+                            verificationCode = code;
+                            $('#emailCodeError').removeClass('show');
+                            $('#emailCodeSuccess').addClass('show');
+                            btn.text('인증완료');
+                            $('#signupEmail').prop('readonly', true);
+                            $('#signupEmailCode').prop('readonly', true);
+                        } else {
+                            emailAuthVerified = false;
+                            $('#emailCodeError').text(res.message || '인증번호가 일치하지 않습니다.').addClass('show');
+                            $('#emailCodeSuccess').removeClass('show');
+                            btn.prop('disabled', false).text('인증번호 확인');
+                        }
+                        checkFormValid();
+                    },
+                    error: function(err) {
+                        console.error('인증번호 확인 실패:', err);
+                        emailAuthVerified = false;
+                        var errMsg = '인증번호 확인에 실패했습니다.';
+                        if (err.responseJSON) {
+                            errMsg = err.responseJSON.message || errMsg;
+                        }
+                        $('#emailCodeError').text(errMsg).addClass('show');
+                        $('#emailCodeSuccess').removeClass('show');
+                        btn.prop('disabled', false).text('인증번호 확인');
+                        checkFormValid();
+                    }
+                });
+            });
+
+            // 폼 유효성 검사
+            function checkFormValid() {
+                var name = $('#signupName').val().trim();
+                var id = $('#signupId').val().trim();
+                var password = $('#signupPassword').val();
+                var passwordConfirm = $('#signupPasswordConfirm').val();
+                var email = $('#signupEmail').val().trim();
+                
+                if (name && id && password && password === passwordConfirm && email && emailAuthVerified) {
+                    $('#signupSubmitBtn').prop('disabled', false);
+                } else {
+                    $('#signupSubmitBtn').prop('disabled', true);
+                }
+            }
+
+            // 입력 필드 변경 시 검증
+            $('#signupName, #signupId, #signupPassword, #signupEmail').on('input', function() {
+                checkFormValid();
+            });
+
+            // 회원가입 폼 제출
+            $('#signupForm').on('submit', function(e) {
+                e.preventDefault();
+                
+                if (!emailAuthVerified) {
+                    alert('이메일 인증을 완료해주세요.');
+                    return;
+                }
+                
+                var submitBtn = $('#signupSubmitBtn');
+                submitBtn.prop('disabled', true).text('가입 중...');
+
+                var formData = {
+                    name: $('#signupName').val().trim(),  // ← username을 name으로
+                    userId: $('#signupId').val().trim(),
+                    password: $('#signupPassword').val(),
+                    passwordConfirm: $('#signupPasswordConfirm').val(),
+                    email: $('#signupEmail').val().trim(),
+                    verificationCode: verificationCode
+                };
+                
+                $.ajax({
+                    url: API_BASE + '/api/auth/register',
+                    type: 'POST',
+                    contentType: 'application/json',
+                    data: JSON.stringify(formData),
+                    success: function(res) {
+                        if (res.success) {
+                            alert('회원가입이 완료되었습니다!');
+                            window.location.href = '/login';
+                        } else {
+                            alert(res.message || '회원가입에 실패했습니다.');
+                            submitBtn.prop('disabled', false).text('회원가입');
+                        }
+                    },
+                    error: function(err) {
+                        console.error('회원가입 실패:', err);
+                        var errMsg = '회원가입에 실패했습니다.';
+                        if (err.responseJSON) {
+                            errMsg = err.responseJSON.message || errMsg;
+                        }
+                        alert(errMsg);
+                        submitBtn.prop('disabled', false).text('회원가입');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
